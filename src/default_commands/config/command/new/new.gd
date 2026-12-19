@@ -1,7 +1,5 @@
 extends EditorConsoleSingleton.CommandBase
 
-const HIDDEN_DIR = UtilsLocal.DefaultCommands.HIDDEN_DIR
-
 const _HELP = \
 "Create a new command.
 Usage: config command new <flags:--edit|--reg> <target_dir|command_parent> <new_command_name>"
@@ -103,10 +101,10 @@ func _execute(ctx:Context):
 func _get_new_command_dir(ctx:Context) -> String:
 	var command_path:String = UString.unquote(positional_args[0]).strip_edges()
 	if command_path == "hidden":
-		return HIDDEN_DIR
+		return UtilsLocal.DefaultCommands.hidden_dir()
 	elif command_path.begins_with("hidden/"):
 		command_path = command_path.trim_prefix("hidden/")
-		return HIDDEN_DIR.path_join(command_path)
+		return UtilsLocal.DefaultCommands.hidden_dir().path_join(command_path)
 	var console = EditorConsoleSingleton.get_instance()
 	
 	var path_parts = [command_path]
